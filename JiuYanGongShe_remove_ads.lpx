@@ -1,6 +1,7 @@
 #!name = 韭研公社去广告
 #!desc = 去除开屏广告（config/launch/banner）与弹窗推广（dialog），2026-12-20 抓包分析后编写
 #!author = Muse
+#!icon = https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/JiuYanGongShe.jpg
 #!date = 2026-12-20
 #!tag = 去广告
 
