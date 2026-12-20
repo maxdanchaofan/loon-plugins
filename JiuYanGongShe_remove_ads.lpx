@@ -1,0 +1,12 @@
+#!name = 韭研公社去广告
+#!desc = 去除开屏广告（config/launch/banner）与弹窗推广（dialog），2026-12-20 抓包分析后编写
+#!author = Muse
+#!date = 2026-12-20
+#!tag = 去广告
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/app-api\.jiuyangongshe\.com\/jystock-app\/api\/v1\/config\/launch\/banner/ then response.json.replace("data", null)
+response if ${url} ~= /^https:\/\/app-api\.jiuyangongshe\.com\/jystock-app\/api\/v1\/dialog/ then response.json.replace("data", null)
+
+[Mitm]
+hostname = app-api.jiuyangongshe.com
