@@ -5,6 +5,9 @@
 #!date = 2026-12-20
 #!tag = 去广告
 
+[Rule]
+DOMAIN-SUFFIX, ad.xueqiu.com, REJECT
+
 [Rewrite]
 # --- kelee 版 ---
 request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?/i then reject_dict(200)
