@@ -1,0 +1,34 @@
+#!name = 雪球去广告
+#!desc = 合并 ddgksf2013「雪球&雪球基金净化[墨鱼版]」与 fmz200/奶思 XueQiu 插件规则（kelee Snowball_remove_ads 源站 403 无法复制，以 fmz200 版替代），2026-12-20 合并
+#!author = ddgksf2013 + 奶思 (fmz200), merged by Muse
+#!icon = https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/XueQiu.jpg
+#!date = 2026-12-20
+#!tag = 去广告
+
+[Rule]
+DOMAIN-SUFFIX, ad.xueqiu.com, REJECT
+
+[Rewrite]
+# --- ddgksf2013 墨鱼版 ---
+request if ${url} ~= /^https?:\/\/qmas\.xueqiu\.com\/domains\.json/ then reject(200)
+response if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json/ then response.json.jq(".data.card_list=[]")
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json/ then reject_dict(200)
+response if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/query\/search\/ai\/v\d\/recommend_search\.json/ then response.json.jq(".data.list=[]")
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/promotion\/display_ad_batch\.json/ then reject(200)
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/analysis\/status\/v\d\/underlying_product\.json/ then reject_dict(200)
+response if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/query\/v\d\/hot_event\/tag\.json/ then response.json.jq(".data=[]")
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json/ then reject(200)
+response if ${url} ~= /^https?:\/\/open\.xueqiu\.com\/mpaas\/config\/content/ then response.json.jq("del(.data.fund_account_open_set, .data.property_fund_account_open_set)")
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json/ then reject(200)
+request if ${url} ~= /^https?:\/\/fund\.xueqiu\.com\/fundx\/activity\/x\/web\/djUser\/getBeeMaterial/ then reject(200)
+request if ${url} ~= /^https?:\/\/api\.xueqiu\.com\/snowpard\/bomb_box\/show\.json/ then reject(200)
+# --- fmz200/奶思 版（与上重复的 launch_strategy/banner 已去重保留更宽的一条）---
+request if ${url} ~= /^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json/i then reject_dict(200)
+
+[Mitm]
+hostname = qmas.xueqiu.com, api.xueqiu.com, open.xueqiu.com, fund.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.75.231.220, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113
