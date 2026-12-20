@@ -1,0 +1,24 @@
+#!name = 中国联通去广告
+#!desc = ddgksf2013「中国联通净化[墨鱼版]」规则转 Loon 新版语法，使用前请卸载中国联通、挂载插件后重装使用
+#!author = ddgksf2013, converted by Muse
+#!icon = https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/ChinaUnicom.jpg
+#!date = 2026-12-21
+#!tag = 去广告
+
+[Rule]
+DOMAIN-SUFFIX, ad.10010.com, REJECT
+
+[Rewrite]
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord/ then response.json.jq(".[\"113000004\"]=[]")
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter/ then response.json.jq("del(.[\"HomeFusion.backGroundQuery\"], .[\"HomeFusion.bottomLabel\"].bottomMallKey)")
+request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd\.htm/ then reject(200)
+request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers/ then reject(200)
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myWallet/ then response.json.jq(".data={}")
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myPoints/ then response.json.jq(".data={}")
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myColorfulRingtone/ then response.json.jq(".data={}")
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/newUserInfo/ then response.json.jq(".data={}")
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/getDeviceInfo/ then response.json.jq(".data={}")
+request if ${url} ~= /^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView)/ then reject(200)
+
+[Mitm]
+hostname = m.client.10010.com, img.client.10010.com
