@@ -7,7 +7,7 @@
 #!system_version=
 #!loon_version=3.5.1(998)
 #!homepage=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/WPS/README.md
-#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WPS.png
+#!icon=https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/WPS.png
 #!date=2026-10-02 13:57:49
 
 [Argument]
