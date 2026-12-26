@@ -2,13 +2,18 @@
 #!desc = ddgksf2013「中国联通净化[墨鱼版]」规则转 Loon 新版语法，使用前请卸载中国联通、挂载插件后重装使用
 #!author = ddgksf2013, converted by Muse
 #!icon = https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/ChinaUnicom.jpg
-#!date = 2026-12-21
+#!date = 2026-12-26
 #!tag = 去广告
 
 [Rule]
 DOMAIN-SUFFIX, ad.10010.com, REJECT
+DOMAIN-SUFFIX, smartad.10010.com, REJECT
 
 [Rewrite]
+# 开屏广告: 客户端配置里广告时长清零
+response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm/ then response.json.jq(".DTO |= (fromjson | .adMaxTime=\"0\" | .startMaxTime=\"0\" | .advertisingSpaceShow=\"\" | tojson)")
+# 首页弹窗广告
+request if ${url} ~= /^https?:\/\/img\.client\.10010\.com\/homepopup\// then reject(200)
 response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord/ then response.json.jq(".[\"113000004\"]=[]")
 response if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter/ then response.json.jq("del(.[\"HomeFusion.backGroundQuery\"], .[\"HomeFusion.bottomLabel\"].bottomMallKey)")
 request if ${url} ~= /^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd\.htm/ then reject(200)
