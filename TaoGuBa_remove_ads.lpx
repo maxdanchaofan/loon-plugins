@@ -7,7 +7,7 @@
 
 [Rule]
 # 开屏广告素材（配置经 nws.tgb.cn WebSocket init 下发，图片走 image.tgb.cn；活动换图时需更新文件名）
-URL-REGEX, ^https?:\/\/image\.tgb\.cn\/img\/2026\/12\/25\/s44dlxod0q6o\.png_max\.png, REJECT
+URL-REGEX, ^https?:\/\/image\.tgb\.cn\/img\/2026\/12\/25\/l44dgyxu0j6o\.png_max\.png, REJECT
 
 [Rewrite]
 # 首页 Banner 广告 + 信息流推广帖
