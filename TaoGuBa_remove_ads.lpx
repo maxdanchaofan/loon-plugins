@@ -5,6 +5,10 @@
 #!date = 2026-12-27
 #!tag = 去广告
 
+[Rule]
+# 开屏广告素材（配置经 nws.tgb.cn WebSocket init 下发，图片走 image.tgb.cn；活动换图时需更新文件名）
+URL-REGEX, ^https?:\/\/image\.tgb\.cn\/img\/2026\/12\/25\/s44dlxod0q6o\.png_max\.png, REJECT
+
 [Rewrite]
 # 首页 Banner 广告 + 信息流推广帖
 response if ${url} ~= /^https?:\/\/api\.tgb\.cn\/comp\/visitor\/user\/appHome/ then response.json.jq(".dto.indexBannerADList=[] | .dto.list |= map(select(.type!=\"GG\" and .recType!=\"GG\"))")
