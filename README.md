@@ -8,7 +8,7 @@
 
 `https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/<文件名>`
 
-## 插件列表（46 个）
+## 插件列表（47 个）
 
 | 插件 | 文件 | 说明 | 作者 |
 |---|---|---|---|
@@ -55,6 +55,7 @@
 | 下厨房去广告 | [XiaChuFang_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/XiaChuFang_remove_ads.lpx) | 移除开屏广告、页面推广及横幅，精简首页标签。 | 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md] |
 | 小蚕霸王餐去广告 | [XiaoCan_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/XiaoCan_remove_ads.lpx) | 移除开屏广告、首页横幅推广、红包推广、更新弹窗。 | Sliverkiss[https://github.com/Sliverkiss], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md] |
 | 雪球去广告 | [XueQiu_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/XueQiu_remove_ads.lpx) | 合并 kelee「雪球去广告」与 ddgksf2013「雪球&雪球基金净化[墨鱼版]」两份插件规则去重，2026-12-20 合并 | 可莉 (kelee) + ddgksf2013, merged by Muse |
+| 淘股吧去广告 | [TaoGuBa_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/TaoGuBa_remove_ads.lpx) | 去除首页 Banner 广告、信息流推广帖与弹窗广告；2026-12-27 抓包实测 | Muse |
 | YouTube去广告 | [YouTube_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/YouTube_remove_ads.lpx) | 移除YouTube视频、瀑布流、搜索和Shorts中的广告，移除底栏的Shorts按钮和上传按钮，增加画中画及字幕翻译功能。移除YouTube Music底栏的 | Maasea[https://github.com/Maasea], VirgilClyne[https://github.com/VirgilClyne], Choler[https://github.com/Choler], DivineEngine[https://github.com/DivineEngine], app2smile[https://github.com/app2smile] |
 | 有道云笔记去广告 | [YoudaoNote_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/YoudaoNote_remove_ads.lpx) | 移除开屏广告、弹窗广告及横幅广告。 | 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md] |
 | 有道翻译官去广告 | [YoudaoTrans_remove_ads.lpx](https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/YoudaoTrans_remove_ads.lpx) | 移除开屏广告、横幅推广，精简首页。 | 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md] |

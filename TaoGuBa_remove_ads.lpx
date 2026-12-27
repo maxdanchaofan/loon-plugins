@@ -1,0 +1,14 @@
+#!name = 淘股吧去广告
+#!desc = 去除首页 Banner 广告、信息流推广帖（type/recType=GG）与弹窗广告；2026-12-27 抓包实测
+#!author = Muse
+#!date = 2026-12-27
+#!tag = 去广告
+
+[Rewrite]
+# 首页 Banner 广告 + 信息流推广帖
+response if ${url} ~= /^https?:\/\/api\.tgb\.cn\/comp\/visitor\/user\/appHome/ then response.json.jq(".dto.indexBannerADList=[] | .dto.list |= map(select(.type!=\"GG\" and .recType!=\"GG\"))")
+# 弹窗广告
+request if ${url} ~= /^https?:\/\/api\.tgb\.cn\/comp\/visitor\/user\/apiGetWindowsAD/ then reject(200)
+
+[Mitm]
+hostname = api.tgb.cn
