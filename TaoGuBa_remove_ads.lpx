@@ -1,6 +1,7 @@
 #!name = 淘股吧去广告
 #!desc = 去除首页 Banner 广告、信息流推广帖（type/recType=GG）与弹窗广告；2026-12-27 抓包实测
 #!author = Muse
+#!icon = https://raw.githubusercontent.com/maxdanchaofan/loon-plugins/main/icons/TaoGuBa.png
 #!date = 2026-12-27
 #!tag = 去广告
 
